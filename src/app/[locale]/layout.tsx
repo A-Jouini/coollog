@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Noto_Sans_Arabic } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isRtl, routing } from "@/i18n/routing";
 import { ServiceWorkerRegister } from "@/components/sw-register";
@@ -16,6 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "meta" });
   return { title: t("title"), description: t("description"), manifest: "/manifest.webmanifest" };
 }
@@ -29,6 +30,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const messages = await getMessages({ locale });
   return (
     <html
       lang={locale}
@@ -40,7 +42,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh antialiased">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
           <ServiceWorkerRegister />
         </NextIntlClientProvider>

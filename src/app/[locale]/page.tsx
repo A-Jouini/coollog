@@ -1,15 +1,13 @@
-import { useLocale, useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { formatDt } from "@/lib/format";
 
-export default function HomePage({ params }: PageProps<"/[locale]">) {
-  const { locale: routeLocale } = use(params);
-  setRequestLocale(routeLocale);
-  const t = useTranslations();
-  const locale = useLocale();
+export default async function HomePage({ params }: PageProps<"/[locale]">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  // Pass the locale explicitly: do not rely on ambient request locale (see progress.md).
+  const t = await getTranslations({ locale });
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-6 px-4 py-6">
       <header className="flex flex-wrap items-center justify-between gap-3">

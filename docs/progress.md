@@ -28,5 +28,6 @@
 - Supabase local start and migrations (Pass 1, needs Docker).
 
 ## Known issues
+- next-intl ambient locale resolved to French on server components in this setup. Pages pass `locale` explicitly (`getTranslations({ locale })`, `getMessages({ locale })`); `loading.tsx` and `not-found.tsx` still use the ambient locale and may show French. Fix in Pass 1 (pass locale explicitly or move to client components).
 - Docker Desktop not installed (winget install failed on the admin prompt).
 - Plugins not installed yet (CLI unusable on this Windows build); fallback list in claude-config/plugin-commands.txt.
