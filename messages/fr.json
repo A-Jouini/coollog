@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "title": "Bared",
+    "description": "Trouvez et réservez de l'espace en chambre froide en Tunisie."
+  },
+  "common": {
+    "appName": "Bared",
+    "language": "Langue",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système",
+    "retry": "Réessayer",
+    "loading": "Chargement…"
+  },
+  "home": {
+    "tagline": "Louez de l'espace en chambre froide, avec un registre de stock conforme pour chaque réservation.",
+    "status": "Fondations en place. Les fonctionnalités arrivent passe par passe.",
+    "exampleLabel": "Exemple de prix (hypothèse, estimation)",
+    "examplePrice": "Prix indicatif"
+  },
+  "errors": {
+    "title": "Une erreur est survenue",
+    "body": "Veuillez réessayer. Si le problème continue, contactez-nous.",
+    "notFound": "Page introuvable",
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineBody": "Reconnectez-vous pour continuer."
+  }
+}
