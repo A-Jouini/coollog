@@ -1,0 +1,629 @@
+<title>Bared</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a cold-room ledger. Slate-teal for the cold, date-amber for prices; temperature scale bars carry the subject. */
+:root{
+  --bg:#F2F5F5; --surface:#FFFFFF; --ink:#0E2229; --muted:#566B72; --line:#D5DEE0;
+  --primary:#0D4F5F; --primary-ink:#FFFFFF; --accent:#B87410; --frost:#E2F0F2;
+  --ok:#1E7B4F; --warn:#9A6200; --bad:#B3372D; --shadow:0 1px 2px rgba(14,34,41,.08);
+  --display:"Familjen Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1519; --surface:#122127; --ink:#E6F0F2; --muted:#93A8AE; --line:#244049;
+    --primary:#5CC1D6; --primary-ink:#06242B; --accent:#F0B04A; --frost:#17313A;
+    --ok:#5FCB98; --warn:#E6B04F; --bad:#F08077; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1519; --surface:#122127; --ink:#E6F0F2; --muted:#93A8AE; --line:#244049;
+  --primary:#5CC1D6; --primary-ink:#06242B; --accent:#F0B04A; --frost:#17313A;
+  --ok:#5FCB98; --warn:#E6B04F; --bad:#F08077; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px 0 12px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand h1{font-size:30px;font-weight:700}
+.brand span{color:var(--muted);font-size:14px}
+.role{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:3px;margin-left:auto}
+.role button{border:0;background:none;padding:8px 14px;border-radius:7px;cursor:pointer;font-weight:500;color:var(--muted)}
+.role button[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink)}
+.banner{border:1px solid var(--line);background:var(--frost);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:14px}
+.banner b{font-weight:600}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:12px 0 20px;overflow:hidden}
+.stat{padding:12px 16px;border-right:1px solid var(--line);min-width:0}
+.stat:last-child{border-right:0}
+.stat .n{font:600 26px/1.1 var(--mono);display:block}
+.stat .l{color:var(--muted);font-size:12.5px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.badge-n{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font:600 12px/20px var(--mono);text-align:center;margin-left:6px}
+
+/* find layout */
+.find{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.find{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:var(--shadow)}
+.panel h3{font-size:16px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;min-width:0}
+.field label,.lbl{font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:8px 10px;min-width:0;width:100%}
+.field textarea{min-height:64px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+.chk input{width:auto}
+.btn{border:1px solid var(--primary);background:var(--primary);color:var(--primary-ink);padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600}
+.btn.ghost{background:none;color:var(--primary)}
+.btn.small{padding:5px 10px;font-size:13px}
+.btn.bad{border-color:var(--bad);color:var(--bad);background:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* room cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:var(--shadow)}
+.card h3{font-size:18px;line-height:1.25}
+.place{color:var(--muted);font-size:13.5px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--muted);margin:0 4px 4px 0;background:var(--bg)}
+.tag.ok{color:var(--ok);border-color:currentColor}
+.tag.warn{color:var(--warn);border-color:currentColor}
+.tag.ex{color:var(--accent);border-color:currentColor}
+.tbar{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--frost),var(--bg));border:1px solid var(--line)}
+.tseg{position:absolute;top:-1px;bottom:-1px;border-radius:5px;background:var(--primary)}
+.tzero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.tscale{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted);margin-top:3px}
+.temp{font:500 15px var(--mono)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.metric .v{font:600 18px var(--mono)}
+.metric .v small{font-size:12px;font-weight:400;color:var(--muted)}
+.metric .k{font-size:12px;color:var(--muted)}
+.price{color:var(--accent)}
+.occ{height:8px;border-radius:4px;background:var(--bg);border:1px solid var(--line);overflow:hidden;display:flex}
+.occ i{display:block;height:100%}
+.occ .u{background:var(--muted)}
+.occ .r{background:var(--accent)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--muted);background:var(--surface)}
+.empty h3{color:var(--ink);margin-bottom:6px}
+
+/* bookings */
+.list{display:flex;flex-direction:column;gap:12px}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}
+@media (max-width:640px){.bk{grid-template-columns:minmax(0,1fr)}}
+.status{display:inline-block;font:500 12px var(--mono);padding:2px 8px;border-radius:6px;background:var(--frost);color:var(--primary);text-transform:uppercase;letter-spacing:.04em}
+.status.requested{color:var(--warn)}
+.status.declined,.status.cancelled{color:var(--bad)}
+.status.stored{color:var(--ok)}
+.steps{display:flex;gap:6px;font:12px var(--mono);color:var(--muted);flex-wrap:wrap}
+.steps span{padding:2px 8px;border:1px solid var(--line);border-radius:6px}
+.steps span.on{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.sub{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+
+/* earnings */
+.earn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media (max-width:640px){.earn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.earn .panel{padding:12px 14px}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(5,15,18,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;z-index:20}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:12px;width:100%;max-width:560px;padding:20px}
+.modal h2{font-size:22px;margin-bottom:4px}
+.est{background:var(--frost);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.est b{font-family:var(--mono)}
+.err{color:var(--bad);font-size:13.5px;margin:0 0 10px;min-height:1px}
+.receipt{font:13px/1.55 var(--mono);background:var(--bg);border:1px dashed var(--muted);border-radius:8px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;max-width:90vw;font-size:14px}
+.note{color:var(--muted);font-size:13px}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1>Bared</h1><span>Idle cold rooms, booked by the tonne</span></div>
+    <div class="role" role="group" aria-label="I am">
+      <button id="roleSeeker" type="button" aria-pressed="true">I need space</button>
+      <button id="roleOwner" type="button" aria-pressed="false">I have space</button>
+    </div>
+  </header>
+  <div id="banners"></div>
+  <section class="stats" id="stats" aria-label="Marketplace totals"></section>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <main id="view"></main>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- constants ---------- */
+var PRODUCTS=[["dates","Dates"],["potatoes","Potatoes"],["vegetables","Tomatoes & peppers"],["fruit","Citrus & fruit"],["fish","Fish & seafood"],["dairy","Dairy"],["meat","Meat & poultry"],["other","Other"]];
+var GOVS=["Tunis","Ariana","Ben Arous","Manouba","Nabeul","Bizerte","Béja","Jendouba","Le Kef","Siliana","Zaghouan","Sousse","Monastir","Mahdia","Kairouan","Kasserine","Sidi Bouzid","Sfax","Gabès","Médenine","Tataouine","Gafsa","Tozeur","Kébili"];
+var FEE=0.10, TMIN=-30, TMAX=15;
+var STATUS={requested:"Requested",confirmed:"Confirmed",stored:"In storage",completed:"Released",declined:"Declined",cancelled:"Cancelled"};
+var DEMO=[
+ {name:"Example · Soliman produce store",gov:"Nabeul",city:"Soliman",kind:"chilled",tmin:2,tmax:8,cap:120,used:70,price:55,products:["potatoes","vegetables","fruit"],backup:"generator",reg:true,phone:"",notes:"Example listing with an illustrative price."},
+ {name:"Example · Kébili date store",gov:"Kébili",city:"Kébili",kind:"chilled",tmin:0,tmax:4,cap:300,used:180,price:38,products:["dates"],backup:"solar",reg:true,phone:"",notes:"Example listing with an illustrative price."},
+ {name:"Example · Béja vegetable room",gov:"Béja",city:"Testour road",kind:"chilled",tmin:2,tmax:8,cap:60,used:20,price:62,products:["vegetables","potatoes","fruit"],backup:"solar",reg:false,phone:"",notes:"Example listing with an illustrative price."},
+ {name:"Example · Sfax seafood freezer",gov:"Sfax",city:"Sfax port area",kind:"frozen",tmin:-25,tmax:-18,cap:40,used:15,price:95,products:["fish"],backup:"generator",reg:true,phone:"",notes:"Example listing with an illustrative price."},
+ {name:"Example · Mahdia dairy cooler",gov:"Mahdia",city:"Mahdia",kind:"chilled",tmin:2,tmax:6,cap:25,used:10,price:78,products:["dairy","meat"],backup:"generator",reg:true,phone:"",notes:"Example listing with an illustrative price."},
+ {name:"Example · Tozeur date packhouse",gov:"Tozeur",city:"Tozeur",kind:"chilled",tmin:2,tmax:6,cap:90,used:60,price:42,products:["dates"],backup:"none",reg:false,phone:"",notes:"Example listing with an illustrative price."}
+];
+
+/* ---------- state ---------- */
+var S={role:"seeker",tab:"find",rooms:[],bookings:[],loaded:false,mode:"local",db:null,canWrite:true,meId:"local",
+  filters:{product:"any",kind:"any",gov:"any",minT:"",maxP:"",backup:false,reg:false,sort:"price"},
+  prof:{name:"",phone:""}};
+
+/* ---------- helpers ---------- */
+function $(s){return document.querySelector(s)}
+function h(tag,props){
+  var e=document.createElement(tag), kids=Array.prototype.slice.call(arguments,2);
+  for(var k in (props||{})){var v=props[k]; if(v==null||v===false) continue;
+    if(k==="class") e.className=v; else if(k==="text") e.textContent=v;
+    else if(k.indexOf("on")===0) e.addEventListener(k.slice(2).toLowerCase(),v);
+    else if(k==="value") e.value=v; else if(k==="checked") e.checked=true; else if(k==="disabled") e.disabled=true;
+    else e.setAttribute(k,v===true?"":v);}
+  (function add(list){list.forEach(function(c){ if(c==null||c===false) return; if(Array.isArray(c)) return add(c); e.append(c.nodeType?c:document.createTextNode(String(c)));});})(kids);
+  return e;
+}
+function num(x){var n=parseFloat(x);return isFinite(n)?n:0}
+function fmt(n){return Math.round(n).toLocaleString("en-US")}
+function t1(n){return (Math.round(n*10)/10).toLocaleString("en-US")}
+function deg(n){return (n>0?"+":n<0?"−":"")+Math.abs(n)}
+function today(){return new Date().toISOString().slice(0,10)}
+function fdate(s){if(!s)return"";var d=new Date(s+"T00:00:00");return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function addMonths(s,m){var d=new Date(s+"T00:00:00");d.setMonth(d.getMonth()+m);return d.toISOString().slice(0,10)}
+function pname(k){for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i][0]===k) return PRODUCTS[i][1]; return k}
+function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
+function toast(msg){var r=$("#toastRoot");r.textContent="";var t=h("div",{class:"toast",role:"status",text:msg});r.append(t);setTimeout(function(){if(t.parentNode)t.remove()},3600)}
+function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)}
+
+/* ---------- derived values ---------- */
+function reserved(room){var t=0;S.bookings.forEach(function(b){if(b.roomId===room.id&&(b.status==="confirmed"||b.status==="stored")) t+=num(b.tonnes)});return t}
+function freeT(room){return Math.max(0,num(room.cap)-num(room.used)-reserved(room))}
+function roomById(id){for(var i=0;i<S.rooms.length;i++) if(S.rooms[i].id===id) return S.rooms[i]; return null}
+function receiptNo(b){return "BR-"+new Date(b.createdAt||Date.now()).getFullYear()+"-"+String(b.id).slice(0,5).toUpperCase()}
+
+/* ---------- data layer: shared db when available, in-memory otherwise ---------- */
+function put(col,id,data){
+  if(S.mode==="live") return S.db.collection(col).doc(id).set(data);
+  var arr=S[col],i=arr.findIndex(function(x){return x.id===id}),o=Object.assign({id:id},data);
+  if(i<0) arr.push(o); else arr[i]=o; renderAll(); return Promise.resolve();
+}
+function patch(col,id,data){
+  if(S.mode==="live") return S.db.collection(col).doc(id).update(data);
+  var o=S[col].find(function(x){return x.id===id}); if(o) Object.assign(o,data); renderAll(); return Promise.resolve();
+}
+function del(col,id){
+  if(S.mode==="live") return S.db.collection(col).doc(id).delete();
+  S[col]=S[col].filter(function(x){return x.id!==id}); renderAll(); return Promise.resolve();
+}
+function strip(o){var c=Object.assign({},o);delete c.id;return c}
+function save(promise,okMsg){
+  return promise.then(function(){ if(okMsg) toast(okMsg); return true; },function(e){
+    toast("Could not save. "+(S.canWrite===false?"You have view-only access.":"Try again in a moment.")); return false; });
+}
+function loadExamples(){
+  var jobs=DEMO.map(function(d){var id="ex-"+uid();return put("rooms",id,Object.assign({ownerId:"demo",active:true,demo:true,createdAt:Date.now()},d))});
+  return save(Promise.all(jobs),"Example listings added");
+}
+
+/* ---------- init ---------- */
+function init(){
+  S.prof.name=store("bared.name")||""; S.prof.phone=store("bared.phone")||"";
+  var r=store("bared.role"); if(r==="owner") S.role="owner";
+  renderAll();
+  if(!window.claude||!window.claude.use){goLocal();return}
+  Promise.all([window.claude.use("user"),window.claude.use("db")]).then(function(res){
+    var user=res[0], db=res[1];
+    if(!db){goLocal();return}
+    var p1=user?user.me():Promise.resolve(null), p2=user?user.can("data.write"):Promise.resolve(null);
+    return Promise.all([p1,p2]).then(function(x){
+      var me=x[0]; S.canWrite=x[1];
+      var id=me&&me.id; if(!id){id=store("bared.anon"); if(!id){id="anon-"+uid();store("bared.anon",id)}}
+      S.meId=id; S.db=db; S.mode="live";
+      var got=0;
+      function ready(){got++; if(got>=2){S.loaded=true;renderAll()}}
+      db.collection("rooms").onSnapshot(function(s){S.rooms=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});ready();if(S.loaded)renderAll()},function(){goLocal()});
+      db.collection("bookings").onSnapshot(function(s){S.bookings=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});ready();if(S.loaded)renderAll()},function(){goLocal()});
+    });
+  }).catch(function(){goLocal()});
+}
+function goLocal(){
+  if(S.mode==="local"&&S.loaded) return;
+  S.mode="local"; S.meId="local"; S.loaded=true;
+  if(!S.rooms.length){DEMO.forEach(function(d,i){S.rooms.push(Object.assign({id:"ex-"+i,ownerId:"demo",active:true,demo:true,createdAt:Date.now()},d))})}
+  renderAll();
+}
+
+/* ---------- shell ---------- */
+function setRole(r){S.role=r;S.tab=r==="seeker"?"find":"requests";store("bared.role",r);renderAll()}
+$("#roleSeeker").addEventListener("click",function(){setRole("seeker")});
+$("#roleOwner").addEventListener("click",function(){setRole("owner")});
+
+function renderAll(){
+  $("#roleSeeker").setAttribute("aria-pressed",S.role==="seeker");
+  $("#roleOwner").setAttribute("aria-pressed",S.role==="owner");
+  renderBanners(); renderStats(); renderTabs(); renderView();
+}
+function renderBanners(){
+  var b=$("#banners"); b.textContent="";
+  if(S.mode==="local"&&S.loaded) b.append(h("div",{class:"banner"},h("b",{text:"Demo mode. "}),"Shared storage is unavailable here, so changes stay in this tab and vanish on reload."));
+  else if(S.canWrite===false) b.append(h("div",{class:"banner"},h("b",{text:"View only. "}),"You can browse listings, but booking and listing need Contributor access to this page."));
+  else if(S.loaded) b.append(h("div",{class:"banner"},h("b",{text:"Prototype. "}),"Listings marked Example use illustrative prices. You can book your own room to test both sides. No payment is taken."));
+}
+function renderStats(){
+  var active=S.rooms.filter(function(r){return r.active!==false});
+  var free=0;active.forEach(function(r){free+=freeT(r)});
+  var stored=0;S.bookings.forEach(function(b){if(b.status==="stored")stored+=num(b.checkin&&b.checkin.tonnes!=null?b.checkin.tonnes:b.tonnes)});
+  var s=$("#stats");s.textContent="";
+  [[active.length,"rooms listed"],[t1(free),"tonnes free"],[t1(stored),"tonnes in storage"],[S.bookings.length,"bookings"]].forEach(function(x){
+    s.append(h("div",{class:"stat"},h("span",{class:"n",text:x[0]}),h("span",{class:"l",text:x[1]})));});
+}
+function renderTabs(){
+  var t=$("#tabs");t.textContent="";
+  var mineB=S.bookings.filter(function(b){return b.seekerId===S.meId});
+  var ownB=ownerBookings();
+  var pending=ownB.filter(function(b){return b.status==="requested"}).length;
+  var defs=S.role==="seeker"
+   ?[["find","Find space",0],["mine","My bookings",mineB.length]]
+   :[["requests","Requests",pending],["rooms","My rooms",0]];
+  defs.forEach(function(d){
+    t.append(h("button",{type:"button",role:"tab","aria-selected":S.tab===d[0],onclick:function(){S.tab=d[0];renderAll()}},d[1],d[2]?h("span",{class:"badge-n",text:d[2]}):null));});
+}
+function renderView(){
+  var v=$("#view");v.textContent="";
+  if(!S.loaded){v.append(h("div",{class:"empty"},h("h3",{text:"Loading listings"}),"Connecting to the shared marketplace."));return}
+  if(S.role==="seeker") v.append(S.tab==="mine"?viewMine():viewFind());
+  else v.append(S.tab==="rooms"?viewRooms():viewRequests());
+}
+
+/* ---------- shared UI bits ---------- */
+function tempBar(r){
+  var pct=function(t){return Math.max(0,Math.min(100,(t-TMIN)/(TMAX-TMIN)*100))};
+  var l=pct(num(r.tmin)),w=Math.max(2,pct(num(r.tmax))-l);
+  return h("div",null,
+    h("div",{class:"tbar",role:"img","aria-label":"Temperature range "+deg(r.tmin)+" to "+deg(r.tmax)+" degrees Celsius"},
+      h("div",{class:"tzero",style:"left:"+pct(0)+"%"}),h("div",{class:"tseg",style:"left:"+l+"%;width:"+w+"%"})),
+    h("div",{class:"tscale"},h("span",{text:"−30°"}),h("span",{text:"0°"}),h("span",{text:"+15°"})));
+}
+function badges(r){
+  var a=[];
+  if(r.demo) a.push(h("span",{class:"tag ex",text:"Example"}));
+  a.push(h("span",{class:"tag",text:r.kind==="frozen"?"Frozen":"Chilled"}));
+  a.push(r.reg?h("span",{class:"tag ok",text:"Declared to ministry app"}):h("span",{class:"tag warn",text:"Registration unconfirmed"}));
+  if(r.backup==="solar") a.push(h("span",{class:"tag ok",text:"Solar backup"}));
+  else if(r.backup==="generator") a.push(h("span",{class:"tag ok",text:"Generator backup"}));
+  else a.push(h("span",{class:"tag warn",text:"No backup power"}));
+  return a;
+}
+function field(label,input,id){return h("div",{class:"field"},h("label",{for:id,text:label}),input)}
+function openModal(node){
+  closeModal();
+  var sc=h("div",{class:"scrim",onclick:function(e){if(e.target===sc)closeModal()}},h("div",{class:"modal",role:"dialog","aria-modal":"true"},node));
+  $("#modalRoot").append(sc);
+  var f=sc.querySelector("input,select,textarea,button");if(f)f.focus();
+}
+function closeModal(){$("#modalRoot").textContent=""}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+function copyText(txt){
+  var done=function(){toast("Copied")};
+  var fb=function(){var ta=h("textarea",{style:"position:fixed;opacity:0"});ta.value=txt;document.body.append(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Select the text and copy it manually")}ta.remove()};
+  try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}
+}
+
+/* ---------- seeker: find space ---------- */
+function viewFind(){
+  var F=S.filters;
+  var results=h("div",{id:"results"});
+  function sel(id,label,opts,key){
+    var s=h("select",{id:id},opts.map(function(o){return h("option",{value:o[0],text:o[1],selected:F[key]===o[0]?true:null})}));
+    s.addEventListener("change",function(){F[key]=s.value;paint()});return field(label,s,id);}
+  function inp(id,label,key,ph){
+    var i=h("input",{id:id,type:"number",min:"0",step:"any",value:F[key],placeholder:ph});
+    i.addEventListener("input",function(){F[key]=i.value;paint()});return field(label,i,id);}
+  function chk(id,label,key){
+    var c=h("input",{id:id,type:"checkbox",checked:F[key]});c.addEventListener("change",function(){F[key]=c.checked;paint()});
+    return h("label",{class:"chk",for:id},c,label);}
+  var panel=h("div",{class:"panel"},h("h3",{text:"What do you need to store?"}),
+    sel("fProduct","Product",[["any","Any product"]].concat(PRODUCTS),"product"),
+    sel("fKind","Temperature",[["any","Any"],["chilled","Chilled (above 0°C)"],["frozen","Frozen (below −15°C)"]],"kind"),
+    sel("fGov","Governorate",[["any","All of Tunisia"]].concat(GOVS.map(function(g){return[g,g]})),"gov"),
+    inp("fTonnes","Tonnes needed (minimum free)","minT","e.g. 20"),
+    inp("fPrice","Max price (DT per tonne-month)","maxP","e.g. 70"),
+    chk("fBackup","Has backup power","backup"),chk("fReg","Declared to ministry app","reg"),
+    sel("fSort","Sort by",[["price","Lowest price"],["free","Most free space"],["name","Name"]],"sort"));
+  function paint(){
+    var list=S.rooms.filter(function(r){
+      if(r.active===false) return false;
+      if(F.product!=="any"&&(r.products||[]).indexOf(F.product)<0) return false;
+      if(F.kind!=="any"&&r.kind!==F.kind) return false;
+      if(F.gov!=="any"&&r.gov!==F.gov) return false;
+      if(F.minT!==""&&freeT(r)<num(F.minT)) return false;
+      if(F.maxP!==""&&num(r.price)>num(F.maxP)) return false;
+      if(F.backup&&(!r.backup||r.backup==="none")) return false;
+      if(F.reg&&!r.reg) return false;
+      return true;});
+    list.sort(function(a,b){return F.sort==="free"?freeT(b)-freeT(a):F.sort==="name"?String(a.name).localeCompare(b.name):num(a.price)-num(b.price)});
+    results.textContent="";
+    if(!S.rooms.length){
+      results.append(h("div",{class:"empty"},h("h3",{text:"No rooms listed yet"}),h("p",{text:"Switch to “I have space” to list the first room, or add example listings to try the search."}),
+        S.canWrite===false?null:h("button",{class:"btn",type:"button",onclick:loadExamples,text:"Add example listings"})));
+    } else if(!list.length){
+      results.append(h("div",{class:"empty"},h("h3",{text:"No room matches"}),"Widen the temperature, governorate or price filters."));
+    } else {
+      results.append(h("p",{class:"note",text:list.length+" room"+(list.length>1?"s":"")+" match"+(list.length>1?"":"es")}),
+        h("div",{class:"grid"},list.map(roomCard)));
+    }
+  }
+  paint();
+  return h("div",{class:"find"},panel,results);
+}
+function roomCard(r){
+  var f=freeT(r);
+  return h("article",{class:"card"},
+    h("div",null,h("h3",{text:r.name}),h("div",{class:"place",text:r.city+", "+r.gov})),
+    h("div",null,h("span",{class:"temp",text:deg(r.tmin)+" to "+deg(r.tmax)+" °C"}),tempBar(r)),
+    h("div",{class:"metrics"},
+      h("div",{class:"metric"},h("div",{class:"v"},t1(f)+" ",h("small",{text:"of "+t1(r.cap)+" t"})),h("div",{class:"k",text:"free now"})),
+      h("div",{class:"metric"},h("div",{class:"v price"},fmt(r.price)+" ",h("small",{text:"DT / t-month"})),h("div",{class:"k",text:"price"}))),
+    h("div",null,badges(r)),
+    h("div",null,(r.products||[]).map(function(p){return h("span",{class:"tag",text:pname(p)})})),
+    h("div",{class:"btns"},h("button",{class:"btn",type:"button",disabled:f<=0,onclick:function(){openBooking(r)},text:f>0?"Request space":"Full"})));
+}
+function openBooking(room){
+  var err=h("p",{class:"err",role:"alert"});
+  var prods=(room.products&&room.products.length?room.products:PRODUCTS.map(function(p){return p[0]}));
+  var sel=h("select",{id:"bProd"},prods.map(function(p){return h("option",{value:p,text:pname(p),selected:S.filters.product===p?true:null})}));
+  var ton=h("input",{id:"bTon",type:"number",min:"0.5",step:"0.5",value:"10"});
+  var start=h("input",{id:"bStart",type:"date",value:today(),min:today()});
+  var mon=h("select",{id:"bMon"},[1,2,3,4,5,6].map(function(m){return h("option",{value:m,text:m+" month"+(m>1?"s":""),selected:m===3?true:null})}));
+  var nm=h("input",{id:"bName",type:"text",value:S.prof.name,placeholder:"Your name or business",autocomplete:"name"});
+  var ph=h("input",{id:"bPhone",type:"tel",value:S.prof.phone,placeholder:"e.g. 98 000 000",autocomplete:"tel"});
+  var note=h("textarea",{id:"bNote",placeholder:"Packaging, pallets, pick-up plan"});
+  var est=h("div",{class:"est"});
+  function upd(){
+    var t=num(ton.value),m=num(mon.value),tot=t*m*num(room.price);
+    est.textContent="";est.append("Estimate: ",h("b",{text:t1(t)+" t × "+m+" mo × "+fmt(room.price)+" DT = "+fmt(tot)+" DT"})," · ends about "+fdate(addMonths(start.value||today(),m))+". The 10% platform fee is paid by the owner, not you.");}
+  [ton,mon,start].forEach(function(i){i.addEventListener("input",upd)});upd();
+  var form=h("form",{novalidate:true},
+    h("h2",{text:"Request space"}),h("div",{class:"place",text:room.name+" · "+room.city+", "+room.gov+" · "+t1(freeT(room))+" t free"}),
+    h("div",{style:"height:14px"}),
+    h("div",{class:"row2"},field("Product",sel,"bProd"),field("Tonnes",ton,"bTon")),
+    h("div",{class:"row2"},field("Start date",start,"bStart"),field("Duration",mon,"bMon")),
+    h("div",{class:"row2"},field("Name",nm,"bName"),field("Phone",ph,"bPhone")),
+    field("Notes",note,"bNote"),est,err,
+    h("div",{class:"btns"},h("button",{class:"btn",type:"submit",disabled:S.canWrite===false,text:"Send request"}),h("button",{class:"btn ghost",type:"button",onclick:closeModal,text:"Cancel"})));
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var t=num(ton.value),m=num(mon.value);
+    if(!nm.value.trim()){err.textContent="Add your name or business so the owner knows who to expect.";return}
+    if(!ph.value.trim()){err.textContent="Add a phone number so the owner can confirm.";return}
+    if(t<=0){err.textContent="Enter the tonnes you want to store.";return}
+    if(t>freeT(room)){err.textContent="This room has only "+t1(freeT(room))+" t free. Lower the quantity or pick another room.";return}
+    if(!start.value){err.textContent="Choose a start date.";return}
+    S.prof.name=nm.value.trim();S.prof.phone=ph.value.trim();store("bared.name",S.prof.name);store("bared.phone",S.prof.phone);
+    var id=uid();
+    save(put("bookings",id,{roomId:room.id,roomName:room.name,roomGov:room.gov,ownerId:room.ownerId,seekerId:S.meId,seekerName:S.prof.name,seekerPhone:S.prof.phone,
+      product:sel.value,tonnes:t,start:start.value,months:m,priceTM:num(room.price),total:t*m*num(room.price),status:"requested",note:note.value.trim(),createdAt:Date.now(),checkin:null,release:null}),
+      "Request sent to the owner").then(function(ok){if(ok){closeModal();S.tab="mine";renderAll()}});
+  });
+  openModal(form);
+}
+
+/* ---------- seeker: my bookings ---------- */
+function stepsFor(b){
+  var order=["requested","confirmed","stored","completed"],labels=["Requested","Confirmed","In storage","Released"];
+  var idx=order.indexOf(b.status);
+  return h("div",{class:"steps"},order.map(function(s,i){return h("span",{class:idx>=i?"on":"",text:labels[i]})}));
+}
+function viewMine(){
+  var mine=S.bookings.filter(function(b){return b.seekerId===S.meId}).sort(function(a,b){return b.createdAt-a.createdAt});
+  if(!mine.length) return h("div",{class:"empty"},h("h3",{text:"No bookings yet"}),h("p",{text:"Find a room, send a request, and the owner confirms it here."}),
+    h("button",{class:"btn",type:"button",onclick:function(){S.tab="find";renderAll()},text:"Find space"}));
+  return h("div",{class:"list"},mine.map(function(b){
+    var room=roomById(b.roomId);
+    var dead=b.status==="declined"||b.status==="cancelled";
+    return h("article",{class:"card"},
+      h("div",{class:"bk"},
+        h("div",null,h("h3",{text:b.roomName}),h("div",{class:"place",text:b.roomGov+" · "+pname(b.product)+" · "+t1(b.tonnes)+" t · "+fdate(b.start)+" for "+b.months+" mo"})),
+        h("div",null,h("span",{class:"status "+b.status,text:STATUS[b.status]}))),
+      dead?null:stepsFor(b),
+      h("dl",{class:"kv"},h("dt",{text:"Total"}),h("dd",{class:"mono",text:fmt(b.total)+" DT ("+fmt(b.priceTM)+" DT per tonne-month)"}),
+        (b.status==="confirmed"||b.status==="stored")&&room?[h("dt",{text:"Owner phone"}),h("dd",{class:"mono",text:room.phone||"Not provided (example listing)"})]:null,
+        b.checkin?[h("dt",{text:"Checked in"}),h("dd",{text:t1(b.checkin.tonnes)+" t at "+deg(b.checkin.temp)+" °C on "+fdate(b.checkin.at)})]:null),
+      h("div",{class:"btns"},
+        (b.status==="stored"||b.status==="completed")?h("button",{class:"btn small",type:"button",onclick:function(){openReceipt(b)},text:"View receipt"}):null,
+        (b.status==="requested"||b.status==="confirmed")?h("button",{class:"btn small bad",type:"button",onclick:function(){save(patch("bookings",b.id,{status:"cancelled"}),"Booking cancelled")},text:"Cancel"}):null));
+  }));
+}
+function receiptText(b){
+  var room=roomById(b.roomId)||{};
+  var L=["BARED · STORAGE RECEIPT","No. "+receiptNo(b),"----------------------------------------",
+   "Room:      "+b.roomName+" ("+b.roomGov+")","Stored for: "+b.seekerName,"Product:   "+pname(b.product),
+   "Declared:  "+t1(b.tonnes)+" t",
+   "Period:    "+fdate(b.start)+" to "+fdate(addMonths(b.start,b.months))+" ("+b.months+" mo)",
+   "Price:     "+fmt(b.priceTM)+" DT per tonne-month","Total:     "+fmt(b.total)+" DT","----------------------------------------"];
+  if(b.checkin) L.push("CHECK-IN  "+fdate(b.checkin.at),"  Weighed in: "+t1(b.checkin.tonnes)+" t","  Room temp:  "+deg(b.checkin.temp)+" °C (range "+deg(room.tmin)+" to "+deg(room.tmax)+")","  Note: "+(b.checkin.note||"none"));
+  if(b.release) L.push("RELEASE   "+fdate(b.release.at),"  Room temp:  "+deg(b.release.temp)+" °C","  Note: "+(b.release.note||"none"));
+  L.push("----------------------------------------","Prototype receipt. Not a legal or tax document.");
+  return L.join("\n");
+}
+function openReceipt(b){
+  var txt=receiptText(b);
+  openModal(h("div",null,h("h2",{text:"Storage receipt"}),h("div",{style:"height:10px"}),h("pre",{class:"receipt",text:txt}),h("div",{style:"height:12px"}),
+    h("div",{class:"btns"},h("button",{class:"btn",type:"button",onclick:function(){copyText(txt)},text:"Copy text"}),h("button",{class:"btn ghost",type:"button",onclick:closeModal,text:"Close"}))));
+}
+
+/* ---------- owner ---------- */
+function myRooms(){return S.rooms.filter(function(r){return r.ownerId===S.meId})}
+function ownerBookings(){var ids={};myRooms().forEach(function(r){ids[r.id]=1});return S.bookings.filter(function(b){return ids[b.roomId]||b.ownerId===S.meId})}
+
+function earningsPanel(){
+  var gross=0;ownerBookings().forEach(function(b){if(b.status==="confirmed"||b.status==="stored"||b.status==="completed") gross+=num(b.total)});
+  var rooms=myRooms(),cap=0,busy=0;rooms.forEach(function(r){cap+=num(r.cap);busy+=num(r.used)+reserved(r)});
+  var occ=cap?Math.round(busy/cap*100):0;
+  function tile(k,v){return h("div",{class:"panel"},h("div",{class:"mono",style:"font-size:22px;font-weight:600",text:v}),h("div",{class:"note",text:k}))}
+  return h("div",{class:"earn"},tile("booked value",fmt(gross)+" DT"),tile("platform fee (10%)",fmt(gross*FEE)+" DT"),tile("net to you",fmt(gross*(1-FEE))+" DT"),tile("occupancy now",occ+"%"));
+}
+function viewRequests(){
+  var all=ownerBookings().sort(function(a,b){return b.createdAt-a.createdAt});
+  var wrap=h("div",null);
+  if(!myRooms().length){
+    wrap.append(h("div",{class:"empty"},h("h3",{text:"List a room to receive requests"}),h("p",{text:"Rooms you list appear in search for everyone. Requests land here."}),
+      h("button",{class:"btn",type:"button",onclick:function(){S.tab="rooms";renderAll();openRoomForm(null)},text:"List a room"})));
+    return wrap;
+  }
+  wrap.append(earningsPanel());
+  if(!all.length){wrap.append(h("div",{class:"empty"},h("h3",{text:"No requests yet"}),"Requests appear here as soon as someone books one of your rooms. Switch to “I need space” to send yourself a test request."));return wrap}
+  var groups=[["requested","Needs your answer"],["confirmed","Confirmed, waiting for the goods"],["stored","In storage now"],["done","History"]];
+  groups.forEach(function(g){
+    var items=all.filter(function(b){return g[0]==="done"?(b.status==="completed"||b.status==="declined"||b.status==="cancelled"):b.status===g[0]});
+    if(!items.length) return;
+    wrap.append(h("div",{class:"sub",text:g[1]}),h("div",{class:"list"},items.map(ownerBookingCard)));
+  });
+  return wrap;
+}
+function ownerBookingCard(b){
+  var room=roomById(b.roomId);
+  var fee=num(b.total)*FEE;
+  var actions=[];
+  if(b.status==="requested"){
+    actions.push(h("button",{class:"btn small",type:"button",onclick:function(){
+      if(!room||freeT(room)<num(b.tonnes)){toast("Not enough free space. Adjust used tonnage on the room or decline.");return}
+      save(patch("bookings",b.id,{status:"confirmed"}),"Request accepted");},text:"Accept"}),
+      h("button",{class:"btn small bad",type:"button",onclick:function(){save(patch("bookings",b.id,{status:"declined"}),"Request declined")},text:"Decline"}));
+  } else if(b.status==="confirmed"){
+    actions.push(h("button",{class:"btn small",type:"button",onclick:function(){openCheckin(b,room)},text:"Record check-in"}),
+      h("button",{class:"btn small bad",type:"button",onclick:function(){save(patch("bookings",b.id,{status:"cancelled"}),"Booking cancelled")},text:"Cancel"}));
+  } else if(b.status==="stored"){
+    actions.push(h("button",{class:"btn small",type:"button",onclick:function(){openRelease(b,room)},text:"Release goods"}),
+      h("button",{class:"btn small ghost",type:"button",onclick:function(){openReceipt(b)},text:"Receipt"}));
+  } else if(b.status==="completed"){
+    actions.push(h("button",{class:"btn small ghost",type:"button",onclick:function(){openReceipt(b)},text:"Receipt"}));
+  }
+  return h("article",{class:"card"},
+    h("div",{class:"bk"},
+      h("div",null,h("h3",{text:pname(b.product)+" · "+t1(b.tonnes)+" t"}),h("div",{class:"place",text:b.roomName+" · from "+fdate(b.start)+" for "+b.months+" mo"})),
+      h("div",null,h("span",{class:"status "+b.status,text:STATUS[b.status]}))),
+    h("dl",{class:"kv"},h("dt",{text:"Customer"}),h("dd",{text:b.seekerName}),h("dt",{text:"Phone"}),h("dd",{class:"mono",text:b.seekerPhone}),
+      b.note?[h("dt",{text:"Notes"}),h("dd",{text:b.note})]:null,
+      h("dt",{text:"Value"}),h("dd",{class:"mono",text:fmt(b.total)+" DT, you keep "+fmt(b.total-fee)+" DT after the 10% fee"})),
+    h("div",{class:"btns"},actions));
+}
+function openCheckin(b,room){
+  var ton=h("input",{id:"cTon",type:"number",step:"0.1",min:"0",value:b.tonnes});
+  var tmp=h("input",{id:"cTmp",type:"number",step:"0.5",value:room?Math.round((num(room.tmin)+num(room.tmax))/2):4});
+  var note=h("textarea",{id:"cNote",placeholder:"Pallets, condition on arrival"});
+  var err=h("p",{class:"err",role:"alert"});
+  var form=h("form",{novalidate:true},h("h2",{text:"Record check-in"}),h("div",{class:"place",text:pname(b.product)+" for "+b.seekerName}),h("div",{style:"height:14px"}),
+    h("div",{class:"row2"},field("Tonnes weighed in",ton,"cTon"),field("Room temperature (°C)",tmp,"cTmp")),field("Notes",note,"cNote"),err,
+    h("div",{class:"btns"},h("button",{class:"btn",type:"submit",text:"Confirm check-in"}),h("button",{class:"btn ghost",type:"button",onclick:closeModal,text:"Cancel"})));
+  form.addEventListener("submit",function(e){e.preventDefault();
+    var t=num(ton.value);if(t<=0){err.textContent="Enter the weighed tonnage.";return}
+    var extra=t-num(b.tonnes);
+    if(room&&extra>0&&extra>freeT(room)){err.textContent="That is more than the space reserved. Free "+t1(extra-freeT(room))+" t first.";return}
+    save(patch("bookings",b.id,{status:"stored",tonnes:t,checkin:{tonnes:t,temp:num(tmp.value),note:note.value.trim(),at:today()}}),"Check-in recorded, receipt issued").then(function(ok){if(ok)closeModal()});});
+  openModal(form);
+}
+function openRelease(b,room){
+  var tmp=h("input",{id:"rTmp",type:"number",step:"0.5",value:room?Math.round((num(room.tmin)+num(room.tmax))/2):4});
+  var note=h("textarea",{id:"rNote",placeholder:"Condition on pick-up"});
+  var form=h("form",{novalidate:true},h("h2",{text:"Release goods"}),h("div",{class:"place",text:pname(b.product)+" for "+b.seekerName+" · "+t1(b.tonnes)+" t"}),h("div",{style:"height:14px"}),
+    field("Room temperature at pick-up (°C)",tmp,"rTmp"),field("Notes",note,"rNote"),
+    h("div",{class:"btns"},h("button",{class:"btn",type:"submit",text:"Release and free the space"}),h("button",{class:"btn ghost",type:"button",onclick:closeModal,text:"Cancel"})));
+  form.addEventListener("submit",function(e){e.preventDefault();
+    save(patch("bookings",b.id,{status:"completed",release:{temp:num(tmp.value),note:note.value.trim(),at:today()}}),"Goods released, space is free again").then(function(ok){if(ok)closeModal()});});
+  openModal(form);
+}
+
+function viewRooms(){
+  var rooms=myRooms();
+  var wrap=h("div",null,
+    h("div",{class:"btns",style:"margin-bottom:14px"},h("button",{class:"btn",type:"button",disabled:S.canWrite===false,onclick:function(){openRoomForm(null)},text:"List a room"})));
+  if(!rooms.length){wrap.append(h("div",{class:"empty"},h("h3",{text:"You have no rooms listed"}),"List the space you do not use. You set the price, the free tonnes and the products you accept."));return wrap}
+  wrap.append(h("div",{class:"grid"},rooms.map(function(r){
+    var res=reserved(r),cap=num(r.cap)||1;
+    return h("article",{class:"card"},
+      h("div",null,h("h3",{text:r.name}),h("div",{class:"place",text:r.city+", "+r.gov})),
+      h("div",null,h("span",{class:"temp",text:deg(r.tmin)+" to "+deg(r.tmax)+" °C"}),tempBar(r)),
+      h("div",null,h("div",{class:"occ","aria-hidden":"true"},h("i",{class:"u",style:"width:"+Math.min(100,num(r.used)/cap*100)+"%"}),h("i",{class:"r",style:"width:"+Math.min(100,res/cap*100)+"%"})),
+        h("div",{class:"note",text:t1(r.used)+" t your own stock · "+t1(res)+" t booked · "+t1(freeT(r))+" t free of "+t1(r.cap)+" t"})),
+      h("div",null,badges(r),r.active===false?h("span",{class:"tag warn",text:"Hidden from search"}):null),
+      h("div",{class:"btns"},
+        h("button",{class:"btn small",type:"button",onclick:function(){openRoomForm(r)},text:"Edit"}),
+        h("button",{class:"btn small ghost",type:"button",onclick:function(){save(patch("rooms",r.id,{active:r.active===false}),r.active===false?"Room is visible in search":"Room hidden from search")},text:r.active===false?"Show in search":"Hide"}),
+        h("button",{class:"btn small bad",type:"button",onclick:function(){
+          var open=S.bookings.some(function(b){return b.roomId===r.id&&(b.status==="requested"||b.status==="confirmed"||b.status==="stored")});
+          if(open){toast("This room has open bookings. Hide it instead, or close the bookings first.");return}
+          save(del("rooms",r.id),"Room removed")},text:"Remove"})));
+  })));
+  return wrap;
+}
+function openRoomForm(room){
+  var R=room||{kind:"chilled",tmin:2,tmax:8,cap:"",used:0,price:"",products:[],backup:"none",reg:false,phone:S.prof.phone,name:"",gov:"",city:"",notes:""};
+  var err=h("p",{class:"err",role:"alert"});
+  var name=h("input",{id:"rName",type:"text",value:R.name,placeholder:"e.g. Cold store, Nabeul"});
+  var gov=h("select",{id:"rGov"},[h("option",{value:"",text:"Choose"})].concat(GOVS.map(function(g){return h("option",{value:g,text:g,selected:R.gov===g?true:null})})));
+  var city=h("input",{id:"rCity",type:"text",value:R.city,placeholder:"Town or area"});
+  var kind=h("select",{id:"rKind"},[["chilled","Chilled"],["frozen","Frozen"]].map(function(k){return h("option",{value:k[0],text:k[1],selected:R.kind===k[0]?true:null})}));
+  var tmin=h("input",{id:"rTmin",type:"number",step:"0.5",value:R.tmin}), tmax=h("input",{id:"rTmax",type:"number",step:"0.5",value:R.tmax});
+  kind.addEventListener("change",function(){if(kind.value==="frozen"){tmin.value=-25;tmax.value=-18}else{tmin.value=2;tmax.value=8}});
+  var cap=h("input",{id:"rCap",type:"number",min:"1",step:"1",value:R.cap,placeholder:"tonnes"});
+  var used=h("input",{id:"rUsed",type:"number",min:"0",step:"1",value:R.used});
+  var price=h("input",{id:"rPrice",type:"number",min:"1",step:"1",value:R.price,placeholder:"DT"});
+  var backup=h("select",{id:"rBackup"},[["none","None"],["generator","Generator"],["solar","Solar or battery"]].map(function(k){return h("option",{value:k[0],text:k[1],selected:R.backup===k[0]?true:null})}));
+  var phone=h("input",{id:"rPhone",type:"tel",value:R.phone,placeholder:"Shown to customers after you accept"});
+  var reg=h("input",{id:"rReg",type:"checkbox",checked:R.reg});
+  var notes=h("textarea",{id:"rNotes",placeholder:"Access hours, pallet size, loading dock"});notes.value=R.notes||"";
+  var prodBoxes=PRODUCTS.map(function(p){var c=h("input",{type:"checkbox",value:p[0],id:"rp-"+p[0],checked:(R.products||[]).indexOf(p[0])>=0});return h("label",{class:"chk",for:"rp-"+p[0]},c,p[1])});
+  var form=h("form",{novalidate:true},h("h2",{text:room?"Edit room":"List a room"}),h("div",{class:"note",text:"Tell people what space you can rent and at what price."}),h("div",{style:"height:14px"}),
+    field("Room name",name,"rName"),h("div",{class:"row2"},field("Governorate",gov,"rGov"),field("Town or area",city,"rCity")),
+    h("div",{class:"row2"},field("Type",kind,"rKind"),field("Backup power",backup,"rBackup")),
+    h("div",{class:"row2"},field("Lowest temperature (°C)",tmin,"rTmin"),field("Highest temperature (°C)",tmax,"rTmax")),
+    h("div",{class:"row2"},field("Total capacity (tonnes)",cap,"rCap"),field("Used by your own stock (tonnes)",used,"rUsed")),
+    field("Price (DT per tonne-month)",price,"rPrice"),
+    h("div",{class:"lbl",text:"Products you accept"}),h("div",{style:"display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:6px"},prodBoxes),
+    h("label",{class:"chk",for:"rReg"},reg,"This store is declared in the ministry’s cold-store application"),
+    field("Phone",phone,"rPhone"),field("Notes",notes,"rNotes"),err,
+    h("div",{class:"btns"},h("button",{class:"btn",type:"submit",disabled:S.canWrite===false,text:room?"Save changes":"Publish listing"}),h("button",{class:"btn ghost",type:"button",onclick:closeModal,text:"Cancel"})));
+  form.addEventListener("submit",function(e){e.preventDefault();
+    var prods=prodBoxes.map(function(l){return l.querySelector("input")}).filter(function(c){return c.checked}).map(function(c){return c.value});
+    if(!name.value.trim()){err.textContent="Give the room a name.";return}
+    if(!gov.value){err.textContent="Choose the governorate.";return}
+    if(num(tmin.value)>=num(tmax.value)){err.textContent="The lowest temperature must be below the highest.";return}
+    if(num(cap.value)<=0){err.textContent="Enter the total capacity in tonnes.";return}
+    if(num(used.value)<0||num(used.value)>num(cap.value)){err.textContent="Own stock cannot exceed total capacity.";return}
+    if(num(price.value)<=0){err.textContent="Enter a price per tonne-month.";return}
+    if(!prods.length){err.textContent="Tick at least one product you accept.";return}
+    if(room&&num(cap.value)-num(used.value)-reserved(room)<0){err.textContent="That would leave less space than is already booked ("+t1(reserved(room))+" t).";return}
+    S.prof.phone=phone.value.trim()||S.prof.phone;store("bared.phone",S.prof.phone);
+    var data={ownerId:S.meId,active:room?room.active!==false:true,demo:false,createdAt:room?room.createdAt:Date.now(),name:name.value.trim(),gov:gov.value,city:city.value.trim()||gov.value,
+      kind:kind.value,tmin:num(tmin.value),tmax:num(tmax.value),cap:num(cap.value),used:num(used.value),price:num(price.value),products:prods,backup:backup.value,reg:reg.checked,phone:phone.value.trim(),notes:notes.value.trim()};
+    save(put("rooms",room?room.id:uid(),data),room?"Room updated":"Room listed. It is now visible in search.").then(function(ok){if(ok){closeModal();S.tab="rooms";renderAll()}});
+  });
+  openModal(form);
+}
+
+init();
+})();
+</script>

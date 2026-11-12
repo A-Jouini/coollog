@@ -1,0 +1,17 @@
+# Fallback only. Paste these into Claude Code if automatic plugin installation did not work.
+# Run /plugin first to confirm the names exist in your version; skip any that do not.
+/plugin install feature-dev@claude-plugins-official
+/plugin install frontend-design@claude-plugins-official
+/plugin install supabase@claude-plugins-official
+/plugin install playwright@claude-plugins-official
+/plugin install context7@claude-plugins-official
+/plugin install typescript-lsp@claude-plugins-official
+/plugin install github@claude-plugins-official
+/plugin install commit-commands@claude-plugins-official
+/plugin install security-guidance@claude-plugins-official
+/plugin install code-review@claude-plugins-official
+/plugin install pr-review-toolkit@claude-plugins-official
+/plugin install code-simplifier@claude-plugins-official
+/plugin install claude-md-management@claude-plugins-official
+/plugin install hookify@claude-plugins-official
+/reload-plugins
