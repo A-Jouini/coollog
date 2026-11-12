@@ -1,0 +1,8 @@
+.next
+node_modules
+pnpm-lock.yaml
+reference
+data
+*.md
+claude-config
+.claude
