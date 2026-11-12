@@ -12,13 +12,13 @@ Bared is a B2B marketplace where people who need cold storage find and book spac
 ## Stack
 Next.js App Router, TypeScript strict, Tailwind + shadcn/ui, Supabase (Postgres, Auth, RLS, Storage), next-intl (fr default, ar RTL, en), Zod, Vitest, Playwright, pnpm, GitHub Actions.
 
-## Commands (fill in during Pass 0)
+## Commands
 - Install: `pnpm install`
-- Dev: `pnpm dev`
+- Dev: `pnpm dev` (opens /fr; /ar is RTL, /en)
 - Typecheck: `pnpm typecheck`
 - Lint/format: `pnpm lint` / `pnpm format`
 - Unit + policy tests: `pnpm test`
-- E2E: `pnpm e2e`
+- E2E: `pnpm e2e` (Playwright, 360 px, builds and serves on :3100)
 - DB: `supabase start`, `supabase db reset`, `supabase migration new <name>`
 
 ## Rules

@@ -1,7 +1,7 @@
 # Bared: progress
 
 **Project:** Bared, a B2B marketplace for cold-room space in Tunisia.
-**Status:** Setup complete, Pass 0 not started.
+**Status:** Pass 0 built on branch `pass-0-foundations`, PR open. Pass 1 not started (blocked on Docker).
 
 ## Passes
 - P0 Foundations: repo, Next.js + TS strict, Tailwind/shadcn, Supabase local, CI, lint/format/test setup, i18n skeleton (fr/ar/en with RTL), design tokens, PWA shell, hooks and agents check.
@@ -16,7 +16,17 @@
 - P9 Pilot launch: staging and production deploy, monitoring, onboarding, outreach CRM from providers.csv (admin only), runbook.
 
 ## Decisions
+- P0: French is always the default; browser-language auto-detection is off (E13.1).
+- P0: shadcn-style Button hand-written on our tokens instead of running the shadcn CLI; add components as needed.
+- P0: PWA shell is a hand-written service worker (network first for pages, offline page fallback); no PWA dependency.
+- P0: Arabic digits: prices use Latin digits in Arabic (nu-latn). To confirm with a native reviewer.
+- P0: Next.js 16 uses `src/proxy.ts` (replaces middleware) for locale routing.
 
 ## Deferred
+- Arabic copy native review (before launch).
+- Real PWA icons (placeholder SVG now).
+- Supabase local start and migrations (Pass 1, needs Docker).
 
 ## Known issues
+- Docker Desktop not installed (winget install failed on the admin prompt).
+- Plugins not installed yet (CLI unusable on this Windows build); fallback list in claude-config/plugin-commands.txt.
