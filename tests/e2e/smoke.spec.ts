@@ -31,3 +31,8 @@ test("language switcher moves to Arabic", async ({ page }) => {
   await expect(page).toHaveURL(/\/ar$/);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 });
+
+test("unknown page under /ar shows Arabic not-found text", async ({ page }) => {
+  await page.goto("/ar/does-not-exist");
+  await expect(page.getByRole("heading", { name: "الصفحة غير موجودة" })).toBeVisible();
+});

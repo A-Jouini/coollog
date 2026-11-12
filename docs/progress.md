@@ -16,6 +16,7 @@
 - P9 Pilot launch: staging and production deploy, monitoring, onboarding, outreach CRM from providers.csv (admin only), runbook.
 
 ## Decisions
+- P0: server pages pass `locale` explicitly to next-intl (ambient request locale resolved to French here). `loading` and `not-found` are client components reading the layout provider; a catch-all route renders the localized not-found.
 - P0: French is always the default; browser-language auto-detection is off (E13.1).
 - P0: shadcn-style Button hand-written on our tokens instead of running the shadcn CLI; add components as needed.
 - P0: PWA shell is a hand-written service worker (network first for pages, offline page fallback); no PWA dependency.
@@ -28,6 +29,6 @@
 - Supabase local start and migrations (Pass 1, needs Docker).
 
 ## Known issues
-- next-intl ambient locale resolved to French on server components in this setup. Pages pass `locale` explicitly (`getTranslations({ locale })`, `getMessages({ locale })`); `loading.tsx` and `not-found.tsx` still use the ambient locale and may show French. Fix in Pass 1 (pass locale explicitly or move to client components).
+- Arabic price shows visually as "DT 65" in RTL (bidi order of number and unit). Check with a native reviewer whether to use "65 د.ت" instead.
 - Docker Desktop not installed (winget install failed on the admin prompt).
 - Plugins not installed yet (CLI unusable on this Windows build); fallback list in claude-config/plugin-commands.txt.
