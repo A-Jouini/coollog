@@ -1,0 +1,10 @@
+{
+  "name": "Bared",
+  "short_name": "Bared",
+  "description": "Cold-room space marketplace for Tunisia",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8f9",
+  "theme_color": "#0f6b73",
+  "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
