@@ -31,4 +31,4 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` and `pnpm e2e`. Pla
 
 The server verifies access tokens, projects participant-specific data and commits changes through service-only PostgreSQL functions. A global revision rejects stale writes. Refresh and recheck the transaction before retrying. This small-pilot design reads all pilot records per request. It needs query-level partitioning and load testing before larger use. Browser roles cannot query the private tables or call the privileged functions.
 
-The original PRD and research describe the earlier storage concept. See the progress report for implemented scope.
+The original PRD and research describe the earlier storage concept. See the progress report for implemented scope."# coollog" 
