@@ -1,34 +1,27 @@
-# Bared: progress
+# COOLOG implementation and release gates
 
-**Project:** Bared, a B2B marketplace for cold-room space in Tunisia.
-**Status:** Pass 0 built on branch `pass-0-foundations`, PR open. Pass 1 not started (blocked on Docker).
+## Runnable locally
 
-## Passes
-- P0 Foundations: repo, Next.js + TS strict, Tailwind/shadcn, Supabase local, CI, lint/format/test setup, i18n skeleton (fr/ar/en with RTL), design tokens, PWA shell, hooks and agents check.
-- P1 Data and auth: full schema from PRD section 7, RLS and policy tests per role, availability view, auth, organisations and memberships, seed, admin and verifier roles.
-- P2 Owner side: room CRUD, monthly availability and own-use overrides, photos, pause/archive, verification documents and tiers (E1-E3).
-- P3 Seeker side: search and filters with period availability, sorting, room detail with calendar and estimate, saved requests (E4).
-- P4 Booking lifecycle: state machine, atomic capacity per month, expiry job, cancellation, extensions, messaging, notifications (E5, E8).
-- P5 Compliance: intake and release records, ledger, contract PDF (fr authoritative), exports, audit log (E5.3, E6).
-- P6 Trust and ops: admin console, verification queue, moderation, disputes, ratings, temperature logs (E2, E9, E10, E11).
-- P7 Measurement and money: analytics, idle-capacity and price reports, KPI dashboard, commission tracking, owner statements (E7, E12).
-- P8 Hardening: accessibility, performance budget, RTL/Arabic QA, security review, backup drill, privacy features, full e2e.
-- P9 Pilot launch: staging and production deploy, monitoring, onboarding, outreach CRM from providers.csv (admin only), runbook.
+- Local synthetic demonstration and a separate Supabase API with confirmed accounts, password reset and administrator MFA.
+- One role per account. Participant applications, manual verification records, approval, suspension and reapplication.
+- Harvest lots, daily and calendar-month storage estimates, extensions, intake, release and temperature records.
+- Factory windows with truck and weight limits, check-in and partial acceptance.
+- Carrier offers, vehicle and driver allocation, milestones, text proof and grower confirmation.
+- Optional transport destination links, per-lot summaries, operational alerts, text messages, reviews and disputes.
+- Commission configuration, partial offline receipts, reversals, reports, CSV and browser printing. No money is transferred.
+- French, English and Arabic interfaces. The offline fallback avoids caching authenticated pages.
 
-## Decisions
-- P0: server pages pass `locale` explicitly to next-intl (ambient request locale resolved to French here). `loading` and `not-found` are client components reading the layout provider; a catch-all route renders the localized not-found.
-- P0: French is always the default; browser-language auto-detection is off (E13.1).
-- P0: shadcn-style Button hand-written on our tokens instead of running the shadcn CLI; add components as needed.
-- P0: PWA shell is a hand-written service worker (network first for pages, offline page fallback); no PWA dependency.
-- P0: Arabic digits: prices use Latin digits in Arabic (nu-latn). To confirm with a native reviewer.
-- P0: Next.js 16 uses `src/proxy.ts` (replaces middleware) for locale routing.
+## Before an operational pilot
 
-## Deferred
-- Arabic copy native review (before launch).
-- Real PWA icons (placeholder SVG now).
-- Supabase local start and migrations (Pass 1, needs Docker).
+1. Validate hosted Auth, MFA, password recovery, concurrent requests and tenant isolation in staging. Add multi-organisation memberships, operator invitations, carrier-scoped drivers and separate staff permissions. Current administrators have global access.
+2. Add private document uploads, quarantine, expiry, audited access and approved multilingual templates. The print view is an activity record. It cannot replace approved contracts or proof of legal compliance.
+3. Complete facility details, structured crop suitability, location and temperature filters, own-use blocks, maintenance, saved searches, rescheduling, interruption handling and robust quantity reconciliation. Validate lot allocation across service types, overdue inventory and partial delivery exceptions in the field.
+4. Add durable notifications, email delivery, offline drafts, queued driver updates and retry handling. Current changes require refresh and a connection. Add independent verification of delivery evidence, signature or confirmation code and rejection handling.
+5. Complete monthly statements, per-service commission policies, provider reconciliation, granular admin analytics and observed impact baselines. Do not report stored volume as avoided waste.
+6. Finish public information, consent and privacy pages. Commission qualified local review of contracts, data processing, hosting, logistics, taxation and liability. Validate pricing and crop-specific handling with participating professionals.
+7. Run accessibility, Arabic language, performance, security, concurrency and failure testing. Configure production monitoring, backups, restore rehearsal and incident escalation. Stage and verify rollback before launch.
+8. Recruit and train approved partners, run supervised simulations, and obtain launch sign-off. No public deployment, partner communication or real transaction has been performed.
 
-## Known issues
-- Arabic price shows visually as "DT 65" in RTL (bidi order of number and unit). Check with a native reviewer whether to use "65 د.ت" instead.
-- Docker Desktop not installed (winget install failed on the admin prompt).
-- Plugins not installed yet (CLI unusable on this Windows build); fallback list in claude-config/plugin-commands.txt.
+## Operational guidance for simulation
+
+If a destination is cancelled, check Alerts and Journeys. Contact the other parties and reconcile transport independently. Do not assume another service has been cancelled. Pause unavailable resources, inspect existing commitments, and record issues using the dispute action. Correct receipts using a reversal with a reason. Preserve the history. If a server response is uncertain, refresh and check the record before submitting again.

@@ -1,7 +1,7 @@
 {
-  "meta": { "title": "Bared", "description": "Find and book cold-room space in Tunisia." },
+  "meta": { "title": "COOLOG", "description": "Find and book cold-room space in Tunisia." },
   "common": {
-    "appName": "Bared",
+    "appName": "COOLOG",
     "language": "Language",
     "theme": "Theme",
     "themeLight": "Light",

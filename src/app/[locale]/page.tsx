@@ -1,33 +1,78 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/locale-switcher";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { formatDt } from "@/lib/format";
-
-export default async function HomePage({ params }: PageProps<"/[locale]">) {
-  const { locale } = await params;
-  setRequestLocale(locale);
-  // Pass the locale explicitly: do not rely on ambient request locale (see progress.md).
-  const t = await getTranslations({ locale });
+import { labels } from "@/lib/labels";
+export default async function Home() {
+  const l = await getLocale(),
+    t = labels(l);
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-6 px-4 py-6">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-cold text-2xl font-semibold">{t("common.appName")}</h1>
-        <ThemeToggle />
+    <main className="co shell">
+      <header>
+        <strong className="brand">◈ COOLOG</strong>
+        <LocaleSwitcher />
       </header>
-      <LocaleSwitcher />
-      <section className="border-border bg-surface rounded-xl border p-5">
-        <p className="text-lg">{t("home.tagline")}</p>
-        <p className="text-muted mt-2 text-sm">{t("home.status")}</p>
+      <section className="hero">
+        <div>
+          <small>CAP BON &nbsp; / &nbsp; TUNISIE</small>
+          <h1>{t("title")}</h1>
+          <p>{t("intro")}</p>
+          <div className="row">
+            <a className="primary" href={`/${l}/pilot`}>
+              {t("pilot")} ↗
+            </a>
+            <a className="secondary" href={`/${l}/demo`}>
+              {t("demo")}
+            </a>
+          </div>
+        </div>
+        <svg viewBox="0 0 440 440" aria-hidden="true">
+          <defs>
+            <pattern
+              id="rows"
+              width="21"
+              height="21"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(37)"
+            >
+              <path d="M1 0V21" stroke="#a6c773" strokeWidth="9" />
+            </pattern>
+          </defs>
+          <circle cx="220" cy="220" r="212" fill="#cbe5a6" />
+          <circle cx="220" cy="220" r="212" fill="url(#rows)" />
+          <path d="M35 320Q100 170 240 232T402 120" fill="none" stroke="#154a3b" strokeWidth="30" />
+          <path
+            d="M35 320Q100 170 240 232T402 120"
+            fill="none"
+            stroke="white"
+            strokeWidth="3"
+            strokeDasharray="10 8"
+          />
+          <g transform="translate(175 258) rotate(12)">
+            <rect width="135" height="88" rx="8" fill="#fcf6db" />
+            <path d="M137 15H177L203 50V88H137Z" fill="#ec7844" />
+            <path d="M147 26H172L188 49H147Z" fill="#154a3b" />
+            <circle cx="32" cy="89" r="19" fill="#12372d" />
+            <circle cx="166" cy="89" r="19" fill="#12372d" />
+            <text x="16" y="52" fill="#154a3b" fontWeight="900" fontSize="22" direction="ltr">
+              COOLOG
+            </text>
+          </g>
+          <g transform="translate(140 125)">
+            <circle r="77" fill="#f2613f" />
+            <path
+              d="M-5 -38L-54 -51L-19 -64L-24 -91L3 -73L40 -90L27 -62L54 -43L12 -45L-7 -11Z"
+              fill="#15533b"
+            />
+          </g>
+        </svg>
       </section>
-      <section className="border-border bg-surface rounded-xl border p-5">
-        <p className="text-muted text-sm">{t("home.exampleLabel")}</p>
-        <p
-          className="bg-price-bg text-price mt-1 inline-block rounded-md px-2 py-1 font-semibold"
-          data-testid="example-price"
-        >
-          {t("home.examplePrice")}: {formatDt(65, locale)}
-        </p>
-      </section>
+      <div className="grid3">
+        {["store", "carrier", "factory"].map((k, i) => (
+          <a href={`/${l}/demo?view=${k}`} key={k} className="tile">
+            <small>0{i + 1} ↗</small>
+            <h2>{t(k)}</h2>
+          </a>
+        ))}
+      </div>
     </main>
   );
 }

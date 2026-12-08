@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Noto_Sans_Arabic } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -7,8 +6,6 @@ import { isRtl, routing } from "@/i18n/routing";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 import "../globals.css";
 
-const latin = Geist({ variable: "--font-latin", subsets: ["latin"] });
-const arabic = Noto_Sans_Arabic({ variable: "--font-arabic", subsets: ["arabic"] });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -35,7 +32,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={locale}
       dir={isRtl(locale) ? "rtl" : "ltr"}
-      className={`${latin.variable} ${arabic.variable}`}
       suppressHydrationWarning
     >
       <head>

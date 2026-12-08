@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 
 // P0 exit: the empty app renders in 3 languages, Arabic is RTL (E13.1).
 const cases = [
-  { path: "/fr", lang: "fr", dir: "ltr", text: "Louez de l'espace" },
-  { path: "/en", lang: "en", dir: "ltr", text: "Rent cold-room space" },
-  { path: "/ar", lang: "ar", dir: "rtl", text: "استأجر مساحة" },
+  { path: "/fr", lang: "fr", dir: "ltr" },
+  { path: "/en", lang: "en", dir: "ltr" },
+  { path: "/ar", lang: "ar", dir: "rtl" },
 ];
 
 for (const c of cases) {
@@ -13,8 +13,7 @@ for (const c of cases) {
     await expect(page.locator("html")).toHaveAttribute("lang", c.lang);
     await expect(page.locator("html")).toHaveAttribute("dir", c.dir);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByText(c.text)).toBeVisible();
-    await expect(page.getByTestId("example-price")).toContainText("65");
+    await expect(page.locator('a[href$="/demo"]')).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflow).toBe(false);
   });

@@ -57,7 +57,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-latin), var(--font-arabic), system-ui, sans-serif;
+  font-family: Arial, Tahoma, system-ui, sans-serif;
 }
 
 /* E13.2: visible focus and 44 px tap targets */
@@ -68,4 +68,245 @@ body {
 @utility tap {
   min-height: 44px;
   min-width: 44px;
+}
+.co {
+  --ink: #103f35;
+  --muted: #506b63;
+  --cold: #145749;
+  --surface: white;
+  --border: #d2dfda;
+  --cold-foreground: white;
+  color: var(--ink);
+  color-scheme: light;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+body:has(.co) {
+  background: #f5f7f1;
+}
+.shell {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 clamp(16px, 4vw, 52px) 80px;
+}
+.co header,
+.co .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.co header,
+.co .between {
+  justify-content: space-between;
+}
+.co header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-size: 24px;
+  letter-spacing: -1px;
+  font-weight: 950;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: 6% 0;
+}
+.hero svg {
+  width: 100%;
+}
+.co h1 {
+  font-size: clamp(42px, 6vw, 78px);
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+  font-weight: 800;
+  margin: 24px 0;
+}
+.co:lang(ar) h1 {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.co h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.co h2 span,
+.co p {
+  color: var(--muted);
+}
+.co p {
+  margin: 8px 0;
+}
+.hero p {
+  font-size: 19px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+.co small {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+.co button,
+.co .primary,
+.co .secondary,
+.co input,
+.co select {
+  font: inherit;
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 10px 15px;
+  background: white;
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+.co button,
+.co select,
+.co .primary,
+.co .secondary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.co .primary,
+.co button[aria-pressed="true"],
+.co button:hover,
+.co .primary:hover,
+.co .secondary:hover {
+  background: var(--ink);
+  color: white;
+}
+.co .primary:hover {
+  background: #206957;
+}
+.co button:disabled {
+  opacity: 0.6;
+}
+.co input {
+  width: 100%;
+  margin: 6px 0;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.tile,
+.panel,
+.notice {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  margin: 14px 0;
+}
+.tile:nth-child(1),
+.badge {
+  background: #def0c7;
+}
+.tile:nth-child(2) {
+  background: #dcecef;
+}
+.tile:nth-child(3) {
+  background: #ffebd4;
+}
+.tile h2 {
+  margin-top: 10px;
+}
+.notice,
+.co .notice {
+  background: #fff1cc;
+  color: #634111;
+}
+.toolbar,
+.tabs,
+.controls {
+  margin: 16px 0;
+}
+.tabs {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+.co .controls {
+  margin-bottom: 0;
+}
+.co .controls button:first-child {
+  border-color: var(--ink);
+}
+.badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+.editor {
+  display: grid;
+  gap: 12px;
+  max-width: 580px;
+  margin: 20px auto;
+  border: 2px solid #20725f;
+}
+.editor label {
+  font-weight: 600;
+  font-size: 15px;
+}
+.editor select {
+  display: block;
+  width: 100%;
+}
+.event {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  font-size: 14px;
+}
+@media (max-width: 720px) {
+  .hero,
+  .grid3 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .hero svg {
+    max-width: 275px;
+    margin: 28px auto 0;
+  }
+  .tile {
+    margin: 5px 0;
+    padding: 14px;
+  }
+  .tile h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .metrics .tile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .co header {
+    padding: 16px 0;
+  }
+  .co h2 {
+    font-size: 19px;
+  }
+  .co .row {
+    gap: 6px;
+  }
+}
+@media print {
+  .co :is(button, nav, input, .toolbar, .metrics, .notice, .editor, article:not(.selected)) {
+    display: none;
+  }
+  .co .panel {
+    border: none;
+  }
 }

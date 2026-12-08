@@ -1,7 +1,7 @@
 {
-  "meta": { "title": "بارد", "description": "اعثر على مساحة في غرف التبريد في تونس واحجزها." },
+  "meta": { "title": "COOLOG", "description": "اعثر على مساحة في غرف التبريد في تونس واحجزها." },
   "common": {
-    "appName": "بارد",
+    "appName": "COOLOG",
     "language": "اللغة",
     "theme": "المظهر",
     "themeLight": "فاتح",
