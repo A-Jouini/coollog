@@ -6,7 +6,6 @@ import { isRtl, routing } from "@/i18n/routing";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 import "../globals.css";
 
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -29,11 +28,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
   const messages = await getMessages({ locale });
   return (
-    <html
-      lang={locale}
-      dir={isRtl(locale) ? "rtl" : "ltr"}
-      suppressHydrationWarning
-    >
+    <html lang={locale} dir={isRtl(locale) ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

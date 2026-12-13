@@ -1,4 +1,1 @@
-import Workspace from "@/components/workspace";
-export default function Demo() {
-  return <Workspace demo />;
-}
+export { WhoPage as default } from "@/components/space/space";

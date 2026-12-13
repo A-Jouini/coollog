@@ -1,27 +1,32 @@
 import { getLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { Logo } from "@/components/logo";
+import { Profiles } from "@/components/space/space";
+import { guide } from "@/lib/guide";
+import { Link } from "@/i18n/navigation";
 import { labels } from "@/lib/labels";
 export default async function Home() {
   const l = await getLocale(),
-    t = labels(l);
+    t = labels(l),
+    g = guide(l);
   return (
     <main className="co shell">
-      <header>
-        <strong className="brand">◈ COOLOG</strong>
+      <header className="bar">
+        <Logo />
         <LocaleSwitcher />
       </header>
       <section className="hero">
         <div>
-          <small>CAP BON &nbsp; / &nbsp; TUNISIE</small>
+          <p className="place">Cap Bon, Tunisie</p>
           <h1>{t("title")}</h1>
           <p>{t("intro")}</p>
-          <div className="row">
-            <a className="primary" href={`/${l}/pilot`}>
-              {t("pilot")} ↗
-            </a>
-            <a className="secondary" href={`/${l}/demo`}>
+          <div className="main-action">
+            <Link className="btn btn-main" href="/demo">
               {t("demo")}
-            </a>
+            </Link>
+            <Link className="btn" href="/pilot">
+              {t("pilot")}
+            </Link>
           </div>
         </div>
         <svg viewBox="0 0 440 440" aria-hidden="true">
@@ -52,9 +57,6 @@ export default async function Home() {
             <path d="M147 26H172L188 49H147Z" fill="#154a3b" />
             <circle cx="32" cy="89" r="19" fill="#12372d" />
             <circle cx="166" cy="89" r="19" fill="#12372d" />
-            <text x="16" y="52" fill="#154a3b" fontWeight="900" fontSize="22" direction="ltr">
-              COOLOG
-            </text>
           </g>
           <g transform="translate(140 125)">
             <circle r="77" fill="#f2613f" />
@@ -65,14 +67,10 @@ export default async function Home() {
           </g>
         </svg>
       </section>
-      <div className="grid3">
-        {["store", "carrier", "factory"].map((k, i) => (
-          <a href={`/${l}/demo?view=${k}`} key={k} className="tile">
-            <small>0{i + 1} ↗</small>
-            <h2>{t(k)}</h2>
-          </a>
-        ))}
-      </div>
+      <section className="landing-who" aria-labelledby="who">
+        <h2 id="who">{g("who")}</h2>
+        <Profiles />
+      </section>
     </main>
   );
 }

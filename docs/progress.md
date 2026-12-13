@@ -25,3 +25,11 @@
 ## Operational guidance for simulation
 
 If a destination is cancelled, check Alerts and Journeys. Contact the other parties and reconcile transport independently. Do not assume another service has been cancelled. Pause unavailable resources, inspect existing commitments, and record issues using the dispute action. Correct receipts using a reversal with a reason. Preserve the history. If a server response is uncertain, refresh and check the record before submitting again.
+
+## Pass: guided pages (E13.1), branch `feat/guided-pages`
+
+**Done.** The single workspace page is now separate addresses. `/demo` asks who you are; growers are then asked what they need, and transport users whether they manage trucks or drive. Each profile has its own home (tasks first), a menu of at most five entries, and one page per item (`/item/<id>`) and per form (`/do/<action>/<id>`). `/pilot` and `/admin` use the same screens as the demo. New logo and icons in `public/brand` and `public/icons`.
+
+**Decisions.** Business rules, API and database are unchanged; `src/lib/guide.ts` only decides what to show first. The demo stays in the browser under a new storage key, so older demo data is not carried over. `/demo?view=<role>` links redirect.
+
+**Known issues.** Dark theme is not designed for these pages (light only, as before). The new Arabic copy needs a native review.
