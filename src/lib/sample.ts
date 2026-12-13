@@ -16,9 +16,9 @@ export function sample() {
     role: "grower",
     status: "pending",
   });
-  const date = (n: number) => new Date(Date.now() + 86400000 * n).toISOString().slice(0, 10);
-  function seed(actor: string, action: string, fields: Record<string, string>) {
-    d = run(d, actor, { action, fields, request: crypto.randomUUID() });
+  const date = (n: number) => new Date(Date.now() + 3600000 + 86400000 * n).toISOString().slice(0, 10);
+  function seed(actor: string, action: string, fields: Record<string, string>, id = "") {
+    d = run(d, actor, { action, id, fields, request: crypto.randomUUID() });
   }
   seed("grower", "lot", { name: "Tomate", kg: "4000", note: "Korba • Cap Bon" });
   seed("store", "room", {
@@ -44,5 +44,31 @@ export function sample() {
     end: date(3),
     note: "Korba → Nabeul",
   });
+  // A second harvest already under way, so every profile opens on something to do.
+  const last = () => d.items[d.items.length - 1].id;
+  seed("grower", "lot", { name: "Piment", kg: "3000", note: "Menzel Temime • Cap Bon" });
+  const peppers = last();
+  seed("store", "room", {
+    name: "Piment",
+    kg: "6000",
+    price: "11",
+    unit: "daily",
+    note: "Nabeul • R2 • 8–10 °C",
+  });
+  seed("grower", "book", { lot: peppers, kg: "1500", start: date(1), end: date(11) }, last());
+  seed("grower", "reserve", { lot: d.items[0].id, kg: "1200" }, d.items[2].id);
+  seed("carrier", "vehicle", { name: "TN 118", kg: "3500", note: "Nabeul" });
+  const truck = last();
+  seed("grower", "job", {
+    lot: peppers,
+    kg: "1400",
+    start: date(0),
+    end: date(1),
+    note: "Menzel Temime → Korba",
+  });
+  const trip = last();
+  seed("carrier", "quote", { vehicle: truck, price: "85", note: "07:30" }, trip);
+  seed("grower", "accept", {}, last());
+  seed("carrier", "assign", { driver: "driver" }, trip);
   return d;
 }

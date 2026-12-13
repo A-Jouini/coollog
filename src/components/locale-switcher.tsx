@@ -5,6 +5,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
+const short: Record<string, string> = { fr: "Fr", ar: "ع", en: "En" };
 const names: Record<string, string> = { fr: "Français", ar: "العربية", en: "English" };
 
 export function LocaleSwitcher() {
@@ -12,7 +13,7 @@ export function LocaleSwitcher() {
   const current = useLocale();
   const pathname = usePathname();
   return (
-    <nav aria-label={t("language")} className="flex gap-2">
+    <nav aria-label={t("language")} className="locales">
       {routing.locales.map((l) => (
         <Link
           key={l}
@@ -20,13 +21,12 @@ export function LocaleSwitcher() {
           locale={l}
           lang={l}
           hrefLang={l}
+          aria-label={names[l]}
+          title={names[l]}
           aria-current={l === current ? "true" : undefined}
-          className={cn(
-            "tap border-border inline-flex items-center justify-center rounded-lg border px-3 text-sm",
-            l === current ? "bg-cold text-cold-foreground" : "bg-surface",
-          )}
+          className={cn("locale")}
         >
-          {names[l]}
+          <span aria-hidden="true">{short[l]}</span>
         </Link>
       ))}
     </nav>
